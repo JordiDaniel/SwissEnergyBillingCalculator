@@ -109,47 +109,94 @@
 
             @if (Model.Mode == "day")
             {
-                <div class="col-auto">
-                    <label class="form-label d-none d-md-block">&nbsp;</label>
-                    <a class="btn btn-outline-secondary btn-sm px-2" asp-page="/Dashboard" asp-route-property="@Model.PropertyName" asp-route-mode="day" asp-route-day="@Model.PrevDay.ToString("yyyy-MM-dd")">&lt;</a>
-                </div>
-                <div class="col-md-2">
+                <div class="col-md-4">
                     <label class="form-label">Tag</label>
-                    <input class="form-control" type="date" name="day" value="@Model.SelectedDay.ToString("yyyy-MM-dd")" onchange="this.form.submit()" />
-                </div>
-                <div class="col-auto">
-                    <label class="form-label d-none d-md-block">&nbsp;</label>
-                    <a class="btn btn-outline-secondary btn-sm px-2" asp-page="/Dashboard" asp-route-property="@Model.PropertyName" asp-route-mode="day" asp-route-day="@Model.NextDay.ToString("yyyy-MM-dd")">&gt;</a>
+
+                    <div class="input-group flex-nowrap">
+                        <a class="btn btn-outline-secondary"
+                           asp-page="/Dashboard"
+                           asp-route-property="@Model.PropertyName"
+                           asp-route-mode="day"
+                           asp-route-day="@Model.PrevDay.ToString("yyyy-MM-dd")">
+                            &lt;
+                        </a>
+
+                        <input class="form-control"
+                               type="date"
+                               name="day"
+                               value="@Model.SelectedDay.ToString("yyyy-MM-dd")"
+                               onchange="this.form.submit()" />
+
+                        <a class="btn btn-outline-secondary"
+                           asp-page="/Dashboard"
+                           asp-route-property="@Model.PropertyName"
+                           asp-route-mode="day"
+                           asp-route-day="@Model.NextDay.ToString("yyyy-MM-dd")">
+                            &gt;
+                        </a>
+                    </div>
                 </div>
             }
             else if (Model.Mode == "week")
             {
-                <div class="col-auto">
-                    <label class="form-label d-none d-md-block">&nbsp;</label>
-                    <a class="btn btn-outline-secondary btn-sm px-2" asp-page="/Dashboard" asp-route-property="@Model.PropertyName" asp-route-mode="week" asp-route-year="@Model.PrevWeekYear" asp-route-week="@Model.PrevWeek">&lt;</a>
-                </div>
-                <div class="col-md-3">
+                <div class="col-md-4">
                     <label class="form-label">Woche</label>
-                    <input class="form-control" type="week" name="weekValue" value="@Model.SelectedWeekValue" onchange="this.form.submit()" />
-                </div>
-                <div class="col-auto">
-                    <label class="form-label d-none d-md-block">&nbsp;</label>
-                    <a class="btn btn-outline-secondary btn-sm px-2" asp-page="/Dashboard" asp-route-property="@Model.PropertyName" asp-route-mode="week" asp-route-year="@Model.NextWeekYear" asp-route-week="@Model.NextWeek">&gt;</a>
+
+                    <div class="input-group flex-nowrap">
+                        <a class="btn btn-outline-secondary"
+                           asp-page="/Dashboard"
+                           asp-route-property="@Model.PropertyName"
+                           asp-route-mode="week"
+                           asp-route-year="@Model.PrevWeekYear"
+                           asp-route-week="@Model.PrevWeek">
+                            &lt;
+                        </a>
+
+                        <input class="form-control"
+                               type="week"
+                               name="weekValue"
+                               value="@Model.SelectedWeekValue"
+                               onchange="this.form.submit()" />
+
+                        <a class="btn btn-outline-secondary"
+                           asp-page="/Dashboard"
+                           asp-route-property="@Model.PropertyName"
+                           asp-route-mode="week"
+                           asp-route-year="@Model.NextWeekYear"
+                           asp-route-week="@Model.NextWeek">
+                            &gt;
+                        </a>
+                    </div>
                 </div>
             }
             else if (Model.Mode == "month")
             {
-                <div class="col-auto">
-                    <label class="form-label d-none d-md-block">&nbsp;</label>
-                    <a class="btn btn-outline-secondary btn-sm px-2" asp-page="/Dashboard" asp-route-property="@Model.PropertyName" asp-route-mode="month" asp-route-year="@(Model.SelectedYear - 1)">&lt;</a>
-                </div>
-                <div class="col-md-2">
+                <div class="col-md-4">
                     <label class="form-label">Jahr</label>
-                    <input class="form-control" type="number" name="year" value="@Model.SelectedYear" onchange="this.form.submit()" />
-                </div>
-                <div class="col-auto">
-                    <label class="form-label d-none d-md-block">&nbsp;</label>
-                    <a class="btn btn-outline-secondary btn-sm px-2" asp-page="/Dashboard" asp-route-property="@Model.PropertyName" asp-route-mode="month" asp-route-year="@(Model.SelectedYear + 1)">&gt;</a>
+
+                    <div class="input-group flex-nowrap">
+                        <a class="btn btn-outline-secondary"
+                           asp-page="/Dashboard"
+                           asp-route-property="@Model.PropertyName"
+                           asp-route-mode="month"
+                           asp-route-year="@(Model.SelectedYear - 1)">
+                            &lt;
+                        </a>
+
+                        <input class="form-control"
+                               type="number"
+                               name="year"
+                               value="@Model.SelectedYear"
+                               onchange="this.form.submit()" />
+
+                        <a class="btn btn-outline-secondary"
+                           asp-page="/Dashboard"
+                           asp-route-property="@Model.PropertyName"
+                           asp-route-mode="month"
+                           asp-route-year="@(Model.SelectedYear + 1)">
+                            &gt;
+                        </a>
+                    </div>
                 </div>
             }
 
@@ -179,11 +226,23 @@
                         <td class="text-end">@point.TotalKwh.ToString("N3")</td>
                     </tr>
                 }
+                <tr>
+                    <td>Total</td>
+                    <td class="text-end">@Model.ConsumptionPoints.Sum(x => x.GridKwh).ToString("N3")</td>
+                    <td class="text-end">@Model.ConsumptionPoints.Sum(x => x.PvKwh).ToString("N3")</td>
+                    <td class="text-end">@Model.ConsumptionPoints.Sum(x => x.TotalKwh).ToString("N3")</td>
+                </tr>
                 </tbody>
             </table>
         </div>
     </div>
 </div>
+
+<style>
+    .input-group.flex-nowrap {
+        flex-wrap: nowrap;
+    }
+</style>
 
 @section Scripts {
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
