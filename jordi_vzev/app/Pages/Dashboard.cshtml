@@ -109,94 +109,47 @@
 
             @if (Model.Mode == "day")
             {
-                <div class="col-md-4">
+                <div class="col-auto">
+                    <label class="form-label d-none d-md-block">&nbsp;</label>
+                    <a class="btn btn-outline-secondary btn-sm px-2" asp-page="/Dashboard" asp-route-property="@Model.PropertyName" asp-route-mode="day" asp-route-day="@Model.PrevDay.ToString("yyyy-MM-dd")">&lt;</a>
+                </div>
+                <div class="col-md-2">
                     <label class="form-label">Tag</label>
-
-                    <div class="input-group flex-nowrap">
-                        <a class="btn btn-outline-secondary"
-                           asp-page="/Dashboard"
-                           asp-route-property="@Model.PropertyName"
-                           asp-route-mode="day"
-                           asp-route-day="@Model.PrevDay.ToString("yyyy-MM-dd")">
-                            &lt;
-                        </a>
-
-                        <input class="form-control"
-                               type="date"
-                               name="day"
-                               value="@Model.SelectedDay.ToString("yyyy-MM-dd")"
-                               onchange="this.form.submit()" />
-
-                        <a class="btn btn-outline-secondary"
-                           asp-page="/Dashboard"
-                           asp-route-property="@Model.PropertyName"
-                           asp-route-mode="day"
-                           asp-route-day="@Model.NextDay.ToString("yyyy-MM-dd")">
-                            &gt;
-                        </a>
-                    </div>
+                    <input class="form-control" type="date" name="day" value="@Model.SelectedDay.ToString("yyyy-MM-dd")" onchange="this.form.submit()" />
+                </div>
+                <div class="col-auto">
+                    <label class="form-label d-none d-md-block">&nbsp;</label>
+                    <a class="btn btn-outline-secondary btn-sm px-2" asp-page="/Dashboard" asp-route-property="@Model.PropertyName" asp-route-mode="day" asp-route-day="@Model.NextDay.ToString("yyyy-MM-dd")">&gt;</a>
                 </div>
             }
             else if (Model.Mode == "week")
             {
-                <div class="col-md-4">
+                <div class="col-auto">
+                    <label class="form-label d-none d-md-block">&nbsp;</label>
+                    <a class="btn btn-outline-secondary btn-sm px-2" asp-page="/Dashboard" asp-route-property="@Model.PropertyName" asp-route-mode="week" asp-route-year="@Model.PrevWeekYear" asp-route-week="@Model.PrevWeek">&lt;</a>
+                </div>
+                <div class="col-md-3">
                     <label class="form-label">Woche</label>
-
-                    <div class="input-group flex-nowrap">
-                        <a class="btn btn-outline-secondary"
-                           asp-page="/Dashboard"
-                           asp-route-property="@Model.PropertyName"
-                           asp-route-mode="week"
-                           asp-route-year="@Model.PrevWeekYear"
-                           asp-route-week="@Model.PrevWeek">
-                            &lt;
-                        </a>
-
-                        <input class="form-control"
-                               type="week"
-                               name="weekValue"
-                               value="@Model.SelectedWeekValue"
-                               onchange="this.form.submit()" />
-
-                        <a class="btn btn-outline-secondary"
-                           asp-page="/Dashboard"
-                           asp-route-property="@Model.PropertyName"
-                           asp-route-mode="week"
-                           asp-route-year="@Model.NextWeekYear"
-                           asp-route-week="@Model.NextWeek">
-                            &gt;
-                        </a>
-                    </div>
+                    <input class="form-control" type="week" name="weekValue" value="@Model.SelectedWeekValue" onchange="this.form.submit()" />
+                </div>
+                <div class="col-auto">
+                    <label class="form-label d-none d-md-block">&nbsp;</label>
+                    <a class="btn btn-outline-secondary btn-sm px-2" asp-page="/Dashboard" asp-route-property="@Model.PropertyName" asp-route-mode="week" asp-route-year="@Model.NextWeekYear" asp-route-week="@Model.NextWeek">&gt;</a>
                 </div>
             }
             else if (Model.Mode == "month")
             {
-                <div class="col-md-4">
+                <div class="col-auto">
+                    <label class="form-label d-none d-md-block">&nbsp;</label>
+                    <a class="btn btn-outline-secondary btn-sm px-2" asp-page="/Dashboard" asp-route-property="@Model.PropertyName" asp-route-mode="month" asp-route-year="@(Model.SelectedYear - 1)">&lt;</a>
+                </div>
+                <div class="col-md-2">
                     <label class="form-label">Jahr</label>
-
-                    <div class="input-group flex-nowrap">
-                        <a class="btn btn-outline-secondary"
-                           asp-page="/Dashboard"
-                           asp-route-property="@Model.PropertyName"
-                           asp-route-mode="month"
-                           asp-route-year="@(Model.SelectedYear - 1)">
-                            &lt;
-                        </a>
-
-                        <input class="form-control"
-                               type="number"
-                               name="year"
-                               value="@Model.SelectedYear"
-                               onchange="this.form.submit()" />
-
-                        <a class="btn btn-outline-secondary"
-                           asp-page="/Dashboard"
-                           asp-route-property="@Model.PropertyName"
-                           asp-route-mode="month"
-                           asp-route-year="@(Model.SelectedYear + 1)">
-                            &gt;
-                        </a>
-                    </div>
+                    <input class="form-control" type="number" name="year" value="@Model.SelectedYear" onchange="this.form.submit()" />
+                </div>
+                <div class="col-auto">
+                    <label class="form-label d-none d-md-block">&nbsp;</label>
+                    <a class="btn btn-outline-secondary btn-sm px-2" asp-page="/Dashboard" asp-route-property="@Model.PropertyName" asp-route-mode="month" asp-route-year="@(Model.SelectedYear + 1)">&gt;</a>
                 </div>
             }
 
@@ -205,6 +158,10 @@
         <div style="height: 280px;" class="mb-3">
             <canvas id="consumptionChart"></canvas>
         </div>
+        @if (Model.HasProductionSensor)
+        {
+            <p class="text-muted small">PV-Erzeugung: Differenz aufeinanderfolgender Zählerstände. Fehlende Messungen und Zählerresets können zu unvollständigen Werten führen.</p>
+        }
 
         <div class="table-responsive">
             <table class="table table-sm table-hover">
@@ -214,6 +171,10 @@
                     <th class="text-end">Netz kWh</th>
                     <th class="text-end">PV kWh</th>
                     <th class="text-end">Total kWh</th>
+                    @if (Model.HasProductionSensor)
+                    {
+                        <th class="text-end">PV-Erzeugung kWh</th>
+                    }
                 </tr>
                 </thead>
                 <tbody>
@@ -224,25 +185,17 @@
                         <td class="text-end">@point.GridKwh.ToString("N3")</td>
                         <td class="text-end">@point.PvKwh.ToString("N3")</td>
                         <td class="text-end">@point.TotalKwh.ToString("N3")</td>
+                        @if (Model.HasProductionSensor)
+                        {
+                            <td class="text-end">@(point.ProductionKwh?.ToString("N3") ?? "–")</td>
+                        }
                     </tr>
                 }
-                <tr>
-                    <td>Total</td>
-                    <td class="text-end">@Model.ConsumptionPoints.Sum(x => x.GridKwh).ToString("N3")</td>
-                    <td class="text-end">@Model.ConsumptionPoints.Sum(x => x.PvKwh).ToString("N3")</td>
-                    <td class="text-end">@Model.ConsumptionPoints.Sum(x => x.TotalKwh).ToString("N3")</td>
-                </tr>
                 </tbody>
             </table>
         </div>
     </div>
 </div>
-
-<style>
-    .input-group.flex-nowrap {
-        flex-wrap: nowrap;
-    }
-</style>
 
 @section Scripts {
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -251,6 +204,7 @@
             const labels = [@Html.Raw(string.Join(",", Model.ConsumptionPoints.Select(x => $"\"{x.Label}\"")))];
             const grid = [@Html.Raw(string.Join(",", Model.ConsumptionPoints.Select(x => x.GridKwh.ToString(System.Globalization.CultureInfo.InvariantCulture))))];
             const pv = [@Html.Raw(string.Join(",", Model.ConsumptionPoints.Select(x => x.PvKwh.ToString(System.Globalization.CultureInfo.InvariantCulture))))];
+            const production = [@Html.Raw(string.Join(",", Model.ConsumptionPoints.Select(x => x.ProductionKwh?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? "null")))];
 
             const canvas = document.getElementById('consumptionChart');
             if (!canvas) return;
@@ -260,8 +214,12 @@
                 data: {
                     labels,
                     datasets: [
-                        { label: 'Netz kWh', data: grid, backgroundColor: '#0d6efd' },
-                        { label: 'PV kWh', data: pv, backgroundColor: '#198754' }
+                        { label: 'Netz kWh', data: grid, backgroundColor: '#0d6efd', stack: 'consumption' },
+                        { label: 'PV kWh', data: pv, backgroundColor: '#198754', stack: 'consumption' },
+                        @if (Model.HasProductionSensor)
+                        {
+                            <text>{ label: 'PV-Erzeugung kWh', data: production, backgroundColor: '#fd7e14', stack: 'generation' }</text>
+                        }
                     ]
                 },
                 options: {

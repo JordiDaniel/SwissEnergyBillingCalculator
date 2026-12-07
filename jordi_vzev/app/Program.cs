@@ -34,6 +34,8 @@ builder.Services.AddSingleton<BillingEngine>();
 builder.Services.AddSingleton<AppStateStore>();
 builder.Services.AddSingleton<UserAccessService>();
 builder.Services.AddSingleton<HomeAssistantEntityService>();
+builder.Services.AddSingleton<PvGenerationService>();
+builder.Services.AddHostedService(provider => provider.GetRequiredService<PvGenerationService>());
 
 var app = builder.Build();
 

@@ -6,6 +6,7 @@ public sealed class PropertyMapping
     public string GridMeterId { get; set; } = string.Empty;
     public string PvMeterId { get; set; } = string.Empty;
     public string CurrentProductionEntityId { get; set; } = string.Empty;
+    public string TotalProductionEntityId { get; set; } = string.Empty;
     public int PvPriority { get; set; }
 }
 
@@ -92,6 +93,7 @@ public sealed class ConsumptionSeriesPoint
     public required string Label { get; init; }
     public decimal GridKwh { get; init; }
     public decimal PvKwh { get; init; }
+    public decimal? ProductionKwh { get; set; }
     public decimal TotalKwh => GridKwh + PvKwh;
 }
 

@@ -62,6 +62,7 @@
             <th>Netz-Zähler</th>
             <th>PV-Zähler</th>
             <th>HA Entität Produktion</th>
+            <th>HA Entität PV-Gesamtenergie (optional, kWh)</th>
             <th>Priorität</th>
             <th></th>
         </tr>
@@ -90,6 +91,7 @@
                     </select>
                 </td>
                 <td><input class="form-control" name="PropertyMappings[@i].CurrentProductionEntityId" value="@Model.PropertyMappings[i].CurrentProductionEntityId" placeholder="sensor.active_power" /></td>
+                <td><input class="form-control" name="PropertyMappings[@i].TotalProductionEntityId" value="@Model.PropertyMappings[i].TotalProductionEntityId" placeholder="sensor.total_pv_generation" /></td>
                 <td><input class="form-control" name="PropertyMappings[@i].PvPriority" value="@Model.PropertyMappings[i].PvPriority" /></td>
                 <td>
                     <button class="btn btn-outline-danger btn-sm" type="submit" name="removePropertyIndex" value="@i">X</button>
@@ -98,6 +100,7 @@
         }
         </tbody>
     </table>
+    <p class="text-muted small">Die optionale Gesamtenergie-Entität muss einen kumulativen Zähler in Wh oder kWh liefern. Die Werte werden viertelstündlich getrennt unter /share/vzev-pv-generation gespeichert und nicht für die Abrechnung verwendet.</p>
     <button class="btn btn-outline-secondary btn-sm" type="submit" name="command" value="AddProperty">Liegenschaft hinzufügen</button>
 
     <h6 class="mt-3">Monatliche Preise</h6>

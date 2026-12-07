@@ -550,6 +550,7 @@ public sealed class BillingEngine(IHttpClientFactory httpClientFactory)
         var result = new FolderValidationResult();
         result.DataFiles = Directory
             .EnumerateFiles(rootFolder, "*.*", SearchOption.AllDirectories)
+            .Where(x => !Path.GetFileName(x).StartsWith(PvGenerationService.FilePrefix, StringComparison.OrdinalIgnoreCase))
             .Where(x => string.Equals(Path.GetExtension(x), ".xml", StringComparison.OrdinalIgnoreCase)
                 || string.Equals(Path.GetExtension(x), ".csv", StringComparison.OrdinalIgnoreCase))
             .OrderBy(x => x)

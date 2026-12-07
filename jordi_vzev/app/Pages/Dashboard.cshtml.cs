@@ -9,7 +9,7 @@ using ZevEbixWeb.Services;
 namespace ZevEbixWeb.Pages;
 
 [Authorize]
-public class DashboardModel(AppStateStore store, BillingEngine engine, HomeAssistantEntityService haEntityService) : PageModel
+public class DashboardModel(AppStateStore store, BillingEngine engine, HomeAssistantEntityService haEntityService, PvGenerationService pvGeneration) : PageModel
 {
     [BindProperty(SupportsGet = true, Name = "property")]
     public string? SelectedProperty { get; set; }
@@ -38,6 +38,7 @@ public class DashboardModel(AppStateStore store, BillingEngine engine, HomeAssis
     public List<SummaryRow> MonthRows { get; private set; } = [];
     public List<ConsumptionSeriesPoint> ConsumptionPoints { get; private set; } = [];
     public List<PropertyProductionLiveRow> AllPropertyProductionRows { get; private set; } = [];
+    public bool HasProductionSensor { get; private set; }
 
     public DateOnly SelectedDay { get; private set; }
     public DateOnly PrevDay { get; private set; }
@@ -65,7 +66,6 @@ public class DashboardModel(AppStateStore store, BillingEngine engine, HomeAssis
             if (store.MeterReadings.Count == 0)
             {
                 ErrorMessage = "Keine Verbrauchsdaten vorhanden.";
-                return Page();
             }
 
             AvailableProperties = engine.GetAvailableProperties(store.Config);
@@ -122,8 +122,13 @@ public class DashboardModel(AppStateStore store, BillingEngine engine, HomeAssis
                 .OrderByDescending(x => x.MonthLabel)
                 .ToList();
 
-            var latestDataDate = DateOnly.FromDateTime(store.MeterReadings.Max(x => x.PeriodStart));
-            var firstDataDate = DateOnly.FromDateTime(store.MeterReadings.Min(x => x.PeriodStart));
+            var today = DateOnly.FromDateTime(TimeZoneInfo.ConvertTimeBySystemTimeZoneId(DateTimeOffset.UtcNow, "Europe/Zurich").DateTime);
+            var latestDataDate = store.MeterReadings.Count == 0 ? today : DateOnly.FromDateTime(store.MeterReadings.Max(x => x.PeriodStart));
+            var firstDataDate = store.MeterReadings.Count == 0 ? today : DateOnly.FromDateTime(store.MeterReadings.Min(x => x.PeriodStart));
+            if (store.Config.PropertyMappings.Any(x => string.Equals(x.PropertyName, PropertyName, StringComparison.OrdinalIgnoreCase) && !string.IsNullOrWhiteSpace(x.TotalProductionEntityId)) && today > latestDataDate)
+            {
+                latestDataDate = today;
+            }
             var parsedIsoWeek = ParseIsoWeekValue(WeekValue);
             SelectedYear = parsedIsoWeek?.Year ?? Year ?? latestDataDate.Year;
             SelectedMonth = Month ?? latestDataDate.Month;
@@ -177,19 +182,24 @@ public class DashboardModel(AppStateStore store, BillingEngine engine, HomeAssis
                     break;
             }
 
-            if (fromDate < firstDataDate)
+            ConsumptionPoints = engine.BuildConsumptionSeries(store.Config, store.MeterReadings, PropertyName, fromDate, toDate, grouping);
+            var mapping = store.Config.PropertyMappings.FirstOrDefault(x =>
+                string.Equals(x.PropertyName, PropertyName, StringComparison.OrdinalIgnoreCase));
+            HasProductionSensor = !string.IsNullOrWhiteSpace(mapping?.TotalProductionEntityId);
+            if (HasProductionSensor && mapping is not null)
             {
-                fromDate = firstDataDate;
-            }
-
-            if (toDate > latestDataDate)
-            {
-                toDate = latestDataDate;
-            }
-
-            if (fromDate <= toDate)
-            {
-                ConsumptionPoints = engine.BuildConsumptionSeries(store.Config, store.MeterReadings, PropertyName, fromDate, toDate, grouping);
+                var production = await pvGeneration.GetProductionAsync(PropertyName.Trim(), mapping.TotalProductionEntityId.Trim(), fromDate, toDate, grouping, cancellationToken);
+                var points = ConsumptionPoints.ToDictionary(x => x.SortKey);
+                foreach (var (bucket, kwh) in production)
+                {
+                    if (!points.TryGetValue(bucket, out var point))
+                    {
+                        point = new ConsumptionSeriesPoint { SortKey = bucket, Label = PvGenerationService.Label(bucket, grouping) };
+                        points.Add(bucket, point);
+                    }
+                    point.ProductionKwh = kwh;
+                }
+                ConsumptionPoints = points.Values.OrderBy(x => x.SortKey).ToList();
             }
         }
         catch (Exception ex)

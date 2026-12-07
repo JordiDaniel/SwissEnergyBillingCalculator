@@ -141,6 +141,7 @@ public class AdminModel(AppStateStore store) : PageModel
             GridMeterId = x.GridMeterId,
             PvMeterId = x.PvMeterId,
             CurrentProductionEntityId = x.CurrentProductionEntityId,
+            TotalProductionEntityId = x.TotalProductionEntityId,
             PvPriority = x.PvPriority
         }).ToList();
 

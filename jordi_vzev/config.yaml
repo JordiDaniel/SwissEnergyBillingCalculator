@@ -1,5 +1,5 @@
 name: vZEV billing
-version: "1.0.7"
+version: "1.0.8"
 slug: jordi_vzev
 description: vZEV billing
 url: "https://github.com/JordiDaniel/SwissEnergyBillingCalculator"
@@ -16,7 +16,7 @@ panel_title: vZEV billing
 hassio_api: false
 homeassistant_api: false
 map:
-  - share:ro
+  - share:rw
 ports:
   8082/tcp: 8082
 ports_description:
