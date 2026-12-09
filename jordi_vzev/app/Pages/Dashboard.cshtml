@@ -79,7 +79,7 @@
     </div>
 }
 
-<div class="card mb-3">
+<div id="tagesverbrauch" class="card mb-3">
     <div class="card-body">
         <h5 class="card-title">Tagesverbrauch</h5>
 
@@ -117,7 +117,8 @@
                            asp-page="/Dashboard"
                            asp-route-property="@Model.PropertyName"
                            asp-route-mode="day"
-                           asp-route-day="@Model.PrevDay.ToString("yyyy-MM-dd")">
+                           asp-route-day="@Model.PrevDay.ToString("yyyy-MM-dd")"
+                           asp-fragment="tagesverbrauch">
                             &lt;
                         </a>
 
@@ -131,7 +132,8 @@
                            asp-page="/Dashboard"
                            asp-route-property="@Model.PropertyName"
                            asp-route-mode="day"
-                           asp-route-day="@Model.NextDay.ToString("yyyy-MM-dd")">
+                           asp-route-day="@Model.NextDay.ToString("yyyy-MM-dd")"
+                           asp-fragment="tagesverbrauch">
                             &gt;
                         </a>
                     </div>
@@ -148,7 +150,8 @@
                            asp-route-property="@Model.PropertyName"
                            asp-route-mode="week"
                            asp-route-year="@Model.PrevWeekYear"
-                           asp-route-week="@Model.PrevWeek">
+                           asp-route-week="@Model.PrevWeek"
+                           asp-fragment="tagesverbrauch">
                             &lt;
                         </a>
 
@@ -163,7 +166,8 @@
                            asp-route-property="@Model.PropertyName"
                            asp-route-mode="week"
                            asp-route-year="@Model.NextWeekYear"
-                           asp-route-week="@Model.NextWeek">
+                           asp-route-week="@Model.NextWeek"
+                           asp-fragment="tagesverbrauch">
                             &gt;
                         </a>
                     </div>
@@ -179,7 +183,8 @@
                            asp-page="/Dashboard"
                            asp-route-property="@Model.PropertyName"
                            asp-route-mode="month"
-                           asp-route-year="@(Model.SelectedYear - 1)">
+                           asp-route-year="@(Model.SelectedYear - 1)"
+                           asp-fragment="tagesverbrauch">
                             &lt;
                         </a>
 
@@ -193,7 +198,8 @@
                            asp-page="/Dashboard"
                            asp-route-property="@Model.PropertyName"
                            asp-route-mode="month"
-                           asp-route-year="@(Model.SelectedYear + 1)">
+                           asp-route-year="@(Model.SelectedYear + 1)"
+                           asp-fragment="tagesverbrauch">
                             &gt;
                         </a>
                     </div>
@@ -272,7 +278,7 @@
             const canvas = document.getElementById('consumptionChart');
             if (!canvas) return;
 
-            new Chart(canvas, {
+            const chart = new Chart(canvas, {
                 type: 'bar',
                 data: {
                     labels,
@@ -294,6 +300,21 @@
                     }
                 }
             });
+
+            const updateChartTheme = () => {
+                const styles = getComputedStyle(document.documentElement);
+                const textColor = styles.getPropertyValue('--bs-body-color').trim();
+                const gridColor = styles.getPropertyValue('--bs-border-color').trim();
+                chart.options.plugins.legend.labels.color = textColor;
+                for (const axis of Object.values(chart.options.scales)) {
+                    axis.ticks.color = textColor;
+                    axis.grid.color = gridColor;
+                }
+                chart.update();
+            };
+
+            updateChartTheme();
+            document.addEventListener('vzev-theme-changed', updateChartTheme);
         })();
     </script>
 }

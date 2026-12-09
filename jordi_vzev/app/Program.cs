@@ -1,9 +1,20 @@
 using System.Text.Json;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.DataProtection;
 using ZevEbixWeb.Services;
 
 var builder = WebApplication.CreateBuilder(args);
+
+var dataDirectory = Environment.GetEnvironmentVariable("ZEVEBIX_DATA_DIR");
+if (string.IsNullOrWhiteSpace(dataDirectory))
+{
+    dataDirectory = Path.Combine(builder.Environment.ContentRootPath, "data");
+}
+
+builder.Services.AddDataProtection()
+    .SetApplicationName("Jordi.vzev")
+    .PersistKeysToFileSystem(new DirectoryInfo(Path.Combine(dataDirectory, "keys")));
 
 var appPort = ReadPort("JORDI_VZEV_PORT", 8082);
 
@@ -24,7 +35,7 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
     {
         options.LoginPath = "/Login";
         options.AccessDeniedPath = "/Login";
-        options.ExpireTimeSpan = TimeSpan.FromHours(12);
+        options.ExpireTimeSpan = TimeSpan.FromDays(365);
         options.SlidingExpiration = true;
     });
 

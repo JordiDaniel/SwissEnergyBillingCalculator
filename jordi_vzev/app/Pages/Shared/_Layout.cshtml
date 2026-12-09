@@ -4,6 +4,16 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - vZEV</title>
+    <script>
+        try {
+            const theme = localStorage.getItem('vzev-theme');
+            if (theme === 'dark' || theme === 'light') {
+                document.documentElement.setAttribute('data-bs-theme', theme);
+            }
+        } catch (error) {
+            console.warn('Die Darstellungseinstellung konnte nicht geladen werden.', error);
+        }
+    </script>
     <link rel="icon" type="image/png" sizes="32x32" href="~/images/vzev-icon.png" asp-append-version="true" />
     <link rel="apple-touch-icon" href="~/images/vzev-icon.png" asp-append-version="true" />
     <meta property="og:image" content="/images/vzev-icon.png" />
@@ -13,11 +23,12 @@
 </head>
 <body>
 <header class="border-bottom mb-3">
-    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
         <div class="container-fluid">
             <a class="navbar-brand" href="/">
                 <img src="~/images/vzev-icon.png" alt="vZEV" height="32" />
             </a>
+            <button id="theme-toggle" class="btn btn-outline-secondary btn-sm ms-auto me-2" type="button" aria-pressed="false" hidden>Dark Mode</button>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Navigation umschalten">
                 <span class="navbar-toggler-icon"></span>
             </button>
@@ -48,6 +59,30 @@
 </div>
 
 <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    (() => {
+        const button = document.getElementById('theme-toggle');
+        const updateButton = () => {
+            const dark = document.documentElement.getAttribute('data-bs-theme') === 'dark';
+            button.textContent = dark ? 'Light Mode' : 'Dark Mode';
+            button.setAttribute('aria-pressed', String(dark));
+        };
+
+        updateButton();
+        button.hidden = false;
+        button.addEventListener('click', () => {
+            const theme = document.documentElement.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-bs-theme', theme);
+            try {
+                localStorage.setItem('vzev-theme', theme);
+            } catch (error) {
+                console.warn('Die Darstellungseinstellung konnte nicht gespeichert werden.', error);
+            }
+            updateButton();
+            document.dispatchEvent(new Event('vzev-theme-changed'));
+        });
+    })();
+</script>
 @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

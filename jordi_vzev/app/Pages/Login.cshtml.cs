@@ -50,12 +50,10 @@ public class LoginModel(UserAccessService userAccessService) : PageModel
         var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
         var principal = new ClaimsPrincipal(identity);
 
-        await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal);
-
-        //if (validation.Role == UserAccessService.AdminRole)
-        //{
-        //    return RedirectToPage("/Admin");
-        //}
+        await HttpContext.SignInAsync(
+            CookieAuthenticationDefaults.AuthenticationScheme,
+            principal,
+            new AuthenticationProperties { IsPersistent = true });
 
         return RedirectToPage("/Dashboard");
     }
