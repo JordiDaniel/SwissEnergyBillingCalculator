@@ -36,10 +36,12 @@
     </div>
 </div>
 
-@if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
-{
-    <div class="alert alert-warning">@Model.ErrorMessage</div>
-}
+<div id="dashboard-message">
+    @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+    {
+        <div class="alert alert-warning">@Model.ErrorMessage</div>
+    }
+</div>
 
 @if (Model.MonthRows.Count > 0)
 {
@@ -209,7 +211,9 @@
         </form>
 
         <div style="height: 280px;" class="mb-3">
-            <canvas id="consumptionChart"></canvas>
+            <canvas id="consumptionChart"
+                    data-points="@System.Text.Json.JsonSerializer.Serialize(Model.ConsumptionPoints.Select(x => new { x.Label, x.GridKwh, x.PvKwh, x.ProductionKwh }))"
+                    data-has-production="@Model.HasProductionSensor.ToString().ToLowerInvariant()"></canvas>
         </div>
         @if (Model.HasProductionSensor)
         {
@@ -268,53 +272,5 @@
 
 @section Scripts {
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script>
-        (() => {
-            const labels = [@Html.Raw(string.Join(",", Model.ConsumptionPoints.Select(x => $"\"{x.Label}\"")))];
-            const grid = [@Html.Raw(string.Join(",", Model.ConsumptionPoints.Select(x => x.GridKwh.ToString(System.Globalization.CultureInfo.InvariantCulture))))];
-            const pv = [@Html.Raw(string.Join(",", Model.ConsumptionPoints.Select(x => x.PvKwh.ToString(System.Globalization.CultureInfo.InvariantCulture))))];
-            const production = [@Html.Raw(string.Join(",", Model.ConsumptionPoints.Select(x => x.ProductionKwh?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? "null")))];
-
-            const canvas = document.getElementById('consumptionChart');
-            if (!canvas) return;
-
-            const chart = new Chart(canvas, {
-                type: 'bar',
-                data: {
-                    labels,
-                    datasets: [
-                        { label: 'Netz kWh', data: grid, backgroundColor: '#0d6efd', stack: 'consumption' },
-                        { label: 'PV kWh', data: pv, backgroundColor: '#198754', stack: 'consumption' },
-                        @if (Model.HasProductionSensor)
-                        {
-                            <text>{ label: 'PV-Erzeugung kWh', data: production, backgroundColor: '#fd7e14', stack: 'generation' }</text>
-                        }
-                    ]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    scales: {
-                        x: { stacked: true },
-                        y: { stacked: true, beginAtZero: true }
-                    }
-                }
-            });
-
-            const updateChartTheme = () => {
-                const styles = getComputedStyle(document.documentElement);
-                const textColor = styles.getPropertyValue('--bs-body-color').trim();
-                const gridColor = styles.getPropertyValue('--bs-border-color').trim();
-                chart.options.plugins.legend.labels.color = textColor;
-                for (const axis of Object.values(chart.options.scales)) {
-                    axis.ticks.color = textColor;
-                    axis.grid.color = gridColor;
-                }
-                chart.update();
-            };
-
-            updateChartTheme();
-            document.addEventListener('vzev-theme-changed', updateChartTheme);
-        })();
-    </script>
+    <script src="~/js/dashboard.js" asp-append-version="true"></script>
 }
