@@ -204,3 +204,12 @@ D:\git\Jordi.EbixAbrechnung\jordi_vzev\app\obj\Release\net10.0\refint\Jordi.vzev
 D:\git\Jordi.EbixAbrechnung\jordi_vzev\app\obj\Release\net10.0\Jordi.vzev.pdb
 D:\git\Jordi.EbixAbrechnung\jordi_vzev\app\obj\Release\net10.0\Jordi.vzev.genruntimeconfig.cache
 D:\git\Jordi.EbixAbrechnung\jordi_vzev\app\obj\Release\net10.0\ref\Jordi.vzev.dll
+D:\git\Jordi.EbixAbrechnung\jordi_vzev\app\bin\Release\net10.0\out\web.config
+D:\git\Jordi.EbixAbrechnung\jordi_vzev\app\bin\Release\net10.0\out\appsettings.Development.json
+D:\git\Jordi.EbixAbrechnung\jordi_vzev\app\bin\Release\net10.0\out\appsettings.json
+D:\git\Jordi.EbixAbrechnung\jordi_vzev\app\bin\Release\net10.0\out\data\zev-config-web.json
+D:\git\Jordi.EbixAbrechnung\jordi_vzev\app\bin\Release\net10.0\out\Jordi.vzev.deps.json
+D:\git\Jordi.EbixAbrechnung\jordi_vzev\app\bin\Release\net10.0\out\Jordi.vzev.runtimeconfig.json
+D:\git\Jordi.EbixAbrechnung\jordi_vzev\app\bin\Release\net10.0\out\Jordi.vzev.staticwebassets.endpoints.json
+D:\git\Jordi.EbixAbrechnung\jordi_vzev\app\obj\Release\net10.0\scopedcss\scopedcss.cache
+D:\git\Jordi.EbixAbrechnung\jordi_vzev\app\obj\Release\net10.0\Jordi.vzev.csproj.Up2Date

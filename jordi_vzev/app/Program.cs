@@ -52,8 +52,7 @@ app.Use(async (context, next) =>
 {
     if (context.Request.Path == "/" && context.User.Identity?.IsAuthenticated == true)
     {
-        var isAdmin = context.User.IsInRole(UserAccessService.AdminRole);
-        context.Response.Redirect(isAdmin ? "/Admin" : "/Dashboard");
+        context.Response.Redirect("/Dashboard");
         return;
     }
 

@@ -52,10 +52,10 @@ public class LoginModel(UserAccessService userAccessService) : PageModel
 
         await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal);
 
-        if (validation.Role == UserAccessService.AdminRole)
-        {
-            return RedirectToPage("/Admin");
-        }
+        //if (validation.Role == UserAccessService.AdminRole)
+        //{
+        //    return RedirectToPage("/Admin");
+        //}
 
         return RedirectToPage("/Dashboard");
     }
