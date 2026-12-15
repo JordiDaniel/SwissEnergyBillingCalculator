@@ -47,6 +47,7 @@ builder.Services.AddSingleton<UserAccessService>();
 builder.Services.AddSingleton<HomeAssistantEntityService>();
 builder.Services.AddSingleton<PvGenerationService>();
 builder.Services.AddHostedService(provider => provider.GetRequiredService<PvGenerationService>());
+builder.Services.AddHostedService<MonthlyFileCleanupService>();
 
 var app = builder.Build();
 
