@@ -95,7 +95,7 @@
                 <td><input class="form-control" name="PropertyMappings[@i].TotalProductionEntityId" value="@Model.PropertyMappings[i].TotalProductionEntityId" placeholder="sensor.total_pv_generation" /></td>
                 <td><input class="form-control" name="PropertyMappings[@i].PvPriority" value="@Model.PropertyMappings[i].PvPriority" /></td>
                 <td>
-                    <button class="btn btn-outline-danger btn-sm" type="submit" name="removePropertyIndex" value="@i">X</button>
+                    <button class="btn btn-outline-danger btn-sm" type="submit" name="removePropertyIndex" value="@i" onclick="return confirm('Möchtest du diese Liegenschaft wirklich entfernen? Diese Aktion kann nicht rückgängig gemacht werden.');" aria-label="Liegenschaft entfernen">X</button>
                 </td>
             </tr>
         }
